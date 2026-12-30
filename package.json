@@ -1,0 +1,15 @@
+{
+  "name": "krishi-mandi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Farmer-to-merchant bulk produce marketplace with mock e-KYC and a yield estimator (demo)",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "reset": "rm -f data/krishi.db data/krishi.db-shm data/krishi.db-wal && echo 'Demo data will be re-created on next start'",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

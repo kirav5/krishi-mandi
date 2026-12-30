@@ -1,0 +1,5 @@
+# local database (demo data is re-created on first start)
+data/
+node_modules/
+.DS_Store
+*.log

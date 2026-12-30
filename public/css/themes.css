@@ -1,0 +1,107 @@
+/* Colour themes for the "बड़ा और आसान" (big and simple) design.
+   All four are quiet: soft tinted surfaces, one muted main colour, dark ink.
+   The app reads only these variables, so changing theme changes nothing else.
+   Default is "sage". Switch with <html data-theme="wheat|mist|ink">. */
+
+@font-face { font-family: 'Mukta'; font-weight: 400; font-display: swap; src: url('../fonts/mukta-devanagari-400-normal.woff2') format('woff2'); unicode-range: U+900-97F, U+1CD0-1CF4, U+200C-200D, U+20B9, U+25CC, U+A8FB; }
+@font-face { font-family: 'Mukta'; font-weight: 500; font-display: swap; src: url('../fonts/mukta-devanagari-500-normal.woff2') format('woff2'); unicode-range: U+900-97F, U+1CD0-1CF4, U+200C-200D, U+20B9, U+25CC, U+A8FB; }
+@font-face { font-family: 'Mukta'; font-weight: 600; font-display: swap; src: url('../fonts/mukta-devanagari-600-normal.woff2') format('woff2'); unicode-range: U+900-97F, U+1CD0-1CF4, U+200C-200D, U+20B9, U+25CC, U+A8FB; }
+@font-face { font-family: 'Mukta'; font-weight: 700; font-display: swap; src: url('../fonts/mukta-devanagari-700-normal.woff2') format('woff2'); unicode-range: U+900-97F, U+1CD0-1CF4, U+200C-200D, U+20B9, U+25CC, U+A8FB; }
+@font-face { font-family: 'Mukta'; font-weight: 800; font-display: swap; src: url('../fonts/mukta-devanagari-800-normal.woff2') format('woff2'); unicode-range: U+900-97F, U+1CD0-1CF4, U+200C-200D, U+20B9, U+25CC, U+A8FB; }
+@font-face { font-family: 'Mukta'; font-weight: 400; font-display: swap; src: url('../fonts/mukta-latin-400-normal.woff2') format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212, U+2215; }
+@font-face { font-family: 'Mukta'; font-weight: 500; font-display: swap; src: url('../fonts/mukta-latin-500-normal.woff2') format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212, U+2215; }
+@font-face { font-family: 'Mukta'; font-weight: 600; font-display: swap; src: url('../fonts/mukta-latin-600-normal.woff2') format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212, U+2215; }
+@font-face { font-family: 'Mukta'; font-weight: 700; font-display: swap; src: url('../fonts/mukta-latin-700-normal.woff2') format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212, U+2215; }
+@font-face { font-family: 'Mukta'; font-weight: 800; font-display: swap; src: url('../fonts/mukta-latin-800-normal.woff2') format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212, U+2215; }
+
+:root, [data-theme='sage'] {
+  --bg: #f5f4ee;
+  --surface: #fffefb;
+  --ink: #23352d;
+  --muted: #55645c;
+  --line: #d7dccf;
+  --primary: #4a6f5b;
+  --on-primary: #ffffff;
+  --primary-soft: #e0eadf;
+  --t1: #dfe9de;   /* sage */
+  --t2: #efe7d2;   /* wheat */
+  --t3: #dce7e8;   /* mist */
+  --t4: #eee2da;   /* clay */
+  --good: #2c6e4e;
+  --good-soft: #dcecdf;
+  --bad: #a5463a;
+  --bad-soft: #f3e0dc;
+  --warn-soft: #f2ead2;
+  --nav: #23352d;
+  --nav-text: #a9b8ae;
+  --nav-on: #f0e2b4;
+}
+
+[data-theme='wheat'] {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --ink: #3a3125;
+  --muted: #6b6152;
+  --line: #dfd6c3;
+  --primary: #806528;
+  --on-primary: #ffffff;
+  --primary-soft: #f0e6cb;
+  --t1: #f0e6cb;
+  --t2: #e4e7d5;
+  --t3: #ecdfd3;
+  --t4: #e2e4e3;
+  --good: #47703f;
+  --good-soft: #e1ead8;
+  --bad: #a04838;
+  --bad-soft: #f3dfd9;
+  --warn-soft: #f3e9cc;
+  --nav: #3a3125;
+  --nav-text: #b9ad98;
+  --nav-on: #f1dfa6;
+}
+
+[data-theme='mist'] {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #25344a;
+  --muted: #586577;
+  --line: #d5dce5;
+  --primary: #43648a;
+  --on-primary: #ffffff;
+  --primary-soft: #dfe8f1;
+  --t1: #dfe8f1;
+  --t2: #e2ebe1;
+  --t3: #eee8dc;
+  --t4: #e6e3ef;
+  --good: #2c6e55;
+  --good-soft: #dcece4;
+  --bad: #a4433d;
+  --bad-soft: #f3dedd;
+  --warn-soft: #f1ead6;
+  --nav: #25344a;
+  --nav-text: #a5b2c4;
+  --nav-on: #d3e3f5;
+}
+
+[data-theme='ink'] {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #1f2523;
+  --muted: #5a6260;
+  --line: #d9dbd6;
+  --primary: #1f2523;
+  --on-primary: #ffffff;
+  --primary-soft: #ebece8;
+  --t1: #e8ece7;
+  --t2: #eeebe4;
+  --t3: #e7ebec;
+  --t4: #eee9e8;
+  --good: #2c7650;
+  --good-soft: #dfece3;
+  --bad: #a6443a;
+  --bad-soft: #f3dfdb;
+  --warn-soft: #f0ecdc;
+  --nav: #1f2523;
+  --nav-text: #a4aaa7;
+  --nav-on: #ffffff;
+}

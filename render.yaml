@@ -1,0 +1,15 @@
+# One-click setup for Render (https://render.com): New > Blueprint > pick this repo.
+# The free plan has no persistent disk, so the demo data is re-created on every deploy or restart.
+services:
+  - type: web
+    name: krishi-mandi
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node --disable-warning=ExperimentalWarning server.js
+    healthCheckPath: /api/meta
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: 0.0.0.0

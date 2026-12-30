@@ -1,0 +1,27 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "krishi",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--disable-warning=ExperimentalWarning",
+        "server.js"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "krishi-public",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PORT=4180",
+        "HOST=127.0.0.1",
+        "KRISHI_DB=data/public-demo.db",
+        "node",
+        "--disable-warning=ExperimentalWarning",
+        "server.js"
+      ],
+      "port": 4180
+    }
+  ]
+}
