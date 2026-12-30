@@ -32,6 +32,8 @@ HOST=127.0.0.1 npm start
 
 ## Hosting
 
+Live demo: https://krishi-mandi-eight.vercel.app/?lang=en (Vercel, project `krishi-mandi` under xatishayx's projects).
+
 There are two ways to put it online.
 
 **1. GitHub Pages (static, what the public demo link uses).** Live at https://kirav5.github.io/krishi-mandi/?lang=en, served from the `docs/` folder of this repository. To update it: `npm run build:static`, then replace `docs/` with the new `dist/` and push. `npm run build:static` writes `dist/`,
