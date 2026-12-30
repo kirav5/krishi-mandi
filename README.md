@@ -30,6 +30,21 @@ can open it. To keep it to this computer only:
 HOST=127.0.0.1 npm start
 ```
 
+## Hosting
+
+There are two ways to put it online.
+
+**1. GitHub Pages (static, what the public demo link uses).** `npm run build:static` writes `dist/`,
+a copy that runs entirely in the browser: the same API code from `server/` runs in the page against
+SQLite compiled to WebAssembly, and the data is stored in each visitor's own browser. Nothing is shared
+between visitors, so a farmer on one phone and a merchant on another do not see each other. To try the
+build locally: `node scripts/serve-static.mjs`, then open http://127.0.0.1:4190/krishi-mandi-demo/.
+Add `?lang=en` to any link to open it in English, and `?reset=1` to start again with fresh demo data.
+
+**2. A Node host (real shared data).** `render.yaml` is a ready blueprint for Render: sign in at
+render.com with GitHub, choose New > Blueprint and pick this repository. On the free plan the demo data
+is re-created on every restart.
+
 ## What is real and what is demo
 
 | Part | Status |
