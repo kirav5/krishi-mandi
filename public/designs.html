@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>कृषि मंडी: "बड़ा और आसान" के 4 हल्के रंग</title>
+<title>Krishi Mandi: 4 quiet colour options</title>
 <link rel="stylesheet" href="/css/themes.css">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -57,8 +57,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 </head>
 <body>
 <div class="top">
-  <h1>"बड़ा और आसान" के 4 हल्के रंग</h1>
-  <p>बनावट चारों में वही है जो आपने चुनी: बड़े बटन, गोल किनारे, कम पढ़ना। फ़र्क सिर्फ़ रंगों का है, और चारों में रंग हल्के रखे हैं। हर फ़ोन के नीचे का बटन दबाकर पूरा ऐप उसी रंग में खोलकर देख सकते हैं।</p>
+  <h1>"Big and simple" in 4 quiet colours</h1>
+  <p>All four use the layout you picked: big buttons, rounded corners, little to read. Only the colours differ, and all four are kept subtle. The button under each phone opens the real app in that colour (the app screens open in English).</p>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -98,10 +98,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 
 <script>
 const OPTIONS = [
-  ['sage', 'क', 'धुँधला हरा', 'खेत जैसा शांत हरा, साथ में गेहुँआ और मिट्टी के हल्के रंग।'],
-  ['wheat', 'ख', 'गेहुँआ', 'पके गेहूँ और बोरी का गरम रंग; सबसे देसी और नरम।'],
-  ['mist', 'ग', 'धुँधला नीला', 'ठंडा स्लेटी-नीला; साफ़-सुथरा और भरोसेमंद लगता है।'],
-  ['ink', 'घ', 'सादा स्याही', 'लगभग बिना रंग के; सिर्फ़ गहरी स्याही, हरा केवल पैसे के लिए।'],
+  ['sage', 'A', 'Soft green', 'A calm field green, with light wheat and clay tints.'],
+  ['wheat', 'B', 'Wheat', 'Warm ripe-wheat and jute tones; the earthiest of the four.'],
+  ['mist', 'C', 'Soft blue', 'A cool slate blue; reads clean and trustworthy.'],
+  ['ink', 'D', 'Plain ink', 'Almost no colour: dark ink only, green just for money.'],
 ];
 const wall = document.getElementById('wall');
 const tpl = document.getElementById('phone');
@@ -116,8 +116,8 @@ for (const [id, mark, name, about] of OPTIONS) {
   sw.innerHTML = ['--primary', '--ink', '--t1', '--t2', '--t3', '--t4', '--bg'].map((v) => `<i style="background:var(${v})"></i>`).join('');
   const btn = document.createElement('button');
   btn.className = 'open';
-  btn.textContent = 'इस रंग में पूरा ऐप खोलें';
-  btn.addEventListener('click', () => { localStorage.setItem('krishi_theme', id); location.href = '/'; });
+  btn.textContent = 'Open the app in this colour';
+  btn.addEventListener('click', () => { localStorage.setItem('krishi_theme', id); localStorage.setItem('krishi_lang', 'en'); location.href = '/'; });
   sec.append(sw, btn);
   wall.append(sec);
 }
