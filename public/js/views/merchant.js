@@ -285,11 +285,11 @@ export async function basket() {
         const value = rows.reduce((s, r) => s + (r.qtyQ || 0) * (r.pricePerQ || 0), 0);
         const farmers = new Set(live.map((x) => x.listing.farmer.id)).size;
         root.querySelector('#totals').innerHTML = html`
-          <div><p class="figure">${n0(farmers)}</p><p class="what">${L('किसान', 'farmers')}</p></div>
+          <div><p class="figure">${n0(farmers)}</p><p class="what">${L('किसान', farmers === 1 ? 'farmer' : 'farmers')}</p></div>
           <div><p class="figure">${n0(qty)}</p><p class="what">${L('क्विंटल कुल', 'quintal in all')}</p></div>
           <div><p class="figure">${rupee(qty ? value / qty : 0)}</p><p class="what">${L('औसत भाव प्रति क्विंटल', 'average price per quintal')}</p></div>
           <div><p class="figure">${rupee(value)}</p><p class="what">${L('कुल रकम', 'total value')}</p></div>`.toString();
-        root.querySelector('#send-all').textContent = L(`सभी ${rows.length} किसानों को भाव भेजें`, `Send offers to all ${rows.length} farmers`);
+        root.querySelector('#send-all').textContent = L(`सभी ${rows.length} किसानों को भाव भेजें`, rows.length === 1 ? 'Send offer to 1 farmer' : `Send offers to all ${rows.length} farmers`);
         writeBasket(rows);
       };
       form.addEventListener('input', totals);
@@ -305,7 +305,7 @@ export async function basket() {
           try {
             const r = await post('/offers/bulk', { items: read(), note: form.elements.note.value });
             writeBasket([]);
-            toast(L(`${r.offers.length} किसानों को भाव भेज दिए गए`, `Offers sent to ${r.offers.length} farmers`));
+            toast(L(`${r.offers.length} किसानों को भाव भेज दिए गए`, r.offers.length === 1 ? 'Offer sent to 1 farmer' : `Offers sent to ${r.offers.length} farmers`));
             go('#/offers');
           } catch (err) {
             // Nothing is sent unless every line is valid; point at the line that failed.

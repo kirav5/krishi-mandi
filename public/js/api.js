@@ -30,12 +30,16 @@ function wording(code, data) {
 export async function api(path, { method = 'GET', body } = {}) {
   let res;
   try {
-    res = await fetch(`/api${path}`, {
-      method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
-      credentials: 'same-origin',
-    });
+    // The static (GitHub Pages) build has no server: it runs the same API code in the page.
+    const local = globalThis.krishiLocalFetch;
+    res = local
+      ? await local(`/api${path}`, { method, body: body ? JSON.stringify(body) : undefined })
+      : await fetch(`/api${path}`, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json' } : undefined,
+        body: body ? JSON.stringify(body) : undefined,
+        credentials: 'same-origin',
+      });
   } catch {
     const e = { error: 'NETWORK', message: wording('NETWORK', {}) };
     throw e;

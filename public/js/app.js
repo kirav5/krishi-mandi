@@ -27,9 +27,11 @@ export function go(hash) {
 
 export async function refreshUser() {
   state.user = (await get('/me')).user;
-  const fromLink = new URLSearchParams(location.search).get('lang');
-  if (state.user && (fromLink === 'en' || fromLink === 'hi')) {
-    if (state.user.lang !== fromLink) patch('/me', { lang: fromLink }).catch(() => {});
+  // The language picked on this device (toggle or ?lang= link) wins and is saved to the
+  // account; the account's language is only used on a device that has not picked one.
+  const picked = localStorage.getItem('krishi_lang');
+  if (state.user && picked) {
+    if (state.user.lang !== picked) patch('/me', { lang: picked }).catch(() => {});
   } else if (state.user && state.user.lang !== getLang()) setLang(state.user.lang);
   return state.user;
 }

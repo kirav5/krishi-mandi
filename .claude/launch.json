@@ -22,6 +22,14 @@
         "server.js"
       ],
       "port": 4180
+    },
+    {
+      "name": "krishi-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve-static.mjs"
+      ],
+      "port": 4190
     }
   ]
 }
