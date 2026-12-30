@@ -22,6 +22,9 @@ export function html(strings, ...vals) {
 }
 
 // ---- language ----
+// A link can pick the language: add ?lang=en (or ?lang=hi) to the address.
+const linkLang = new URLSearchParams(location.search).get('lang');
+if (linkLang === 'en' || linkLang === 'hi') localStorage.setItem('krishi_lang', linkLang);
 let lang = localStorage.getItem('krishi_lang') || 'hi';
 export const getLang = () => lang;
 export function setLang(l) {

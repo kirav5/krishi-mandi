@@ -27,7 +27,10 @@ export function go(hash) {
 
 export async function refreshUser() {
   state.user = (await get('/me')).user;
-  if (state.user && state.user.lang !== getLang()) setLang(state.user.lang);
+  const fromLink = new URLSearchParams(location.search).get('lang');
+  if (state.user && (fromLink === 'en' || fromLink === 'hi')) {
+    if (state.user.lang !== fromLink) patch('/me', { lang: fromLink }).catch(() => {});
+  } else if (state.user && state.user.lang !== getLang()) setLang(state.user.lang);
   return state.user;
 }
 export async function refreshSummary() {
