@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>कृषि मंडी</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a6f5b'/%3E%3Cpath d='M16 26V11M16 11c0-3 2-5 5-5 0 3-2 5-5 5Zm0 5c0-3-2-5-5-5 0 3 2 5 5 5Zm0 5c0-3 2-5 5-5 0 3-2 5-5 5Z' stroke='%23ffffff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>try { var t = localStorage.getItem('krishi_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preload" href="fonts/mukta-devanagari-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="guest">
+  <a class="sr-only" href="#main">मुख्य सामग्री पर जाएँ</a>
+  <header class="topbar" id="topbar"></header>
+  <nav class="nav" id="nav" hidden></nav>
+  <main id="main" tabindex="-1"><p class="loading">खुल रहा है…</p></main>
+  <dialog id="sheet"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="importmap">{ "imports": { "node:crypto": "./shim/crypto.js" } }</script>
+  <script>
+    // The API code expects two Node globals; these are just enough for it.
+    window.process = window.process || { env: {} };
+    window.Buffer = window.Buffer || { concat: function (chunks) {
+      var n = 0; chunks.forEach(function (c) { n += c.length; });
+      var all = new Uint8Array(n), o = 0; chunks.forEach(function (c) { all.set(c, o); o += c.length; });
+      return { toString: function () { return new TextDecoder().decode(all); } };
+    } };
+  </script>
+  <script src="vendor/sql-wasm.js"></script>
+  <script type="module">
+    import { localFetch } from './js/local-api.js';
+    globalThis.krishiLocalFetch = localFetch;
+    await import('./js/app.js');
+  </script>
+</body>
+</html>

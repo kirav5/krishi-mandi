@@ -34,7 +34,7 @@ HOST=127.0.0.1 npm start
 
 There are two ways to put it online.
 
-**1. GitHub Pages (static, what the public demo link uses).** `npm run build:static` writes `dist/`,
+**1. GitHub Pages (static, what the public demo link uses).** Live at https://kirav5.github.io/krishi-mandi/?lang=en, served from the `docs/` folder of this repository. To update it: `npm run build:static`, then replace `docs/` with the new `dist/` and push. `npm run build:static` writes `dist/`,
 a copy that runs entirely in the browser: the same API code from `server/` runs in the page against
 SQLite compiled to WebAssembly, and the data is stored in each visitor's own browser. Nothing is shared
 between visitors, so a farmer on one phone and a merchant on another do not see each other. To try the
